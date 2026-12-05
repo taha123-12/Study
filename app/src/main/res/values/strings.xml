@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Explain\'s AI for Idiots</string>
+    <string name="tagline_subtitle">Egyptian 2026 Curriculum • Prep &amp; Thanawiya</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_welcome_title">Master Every 2026 Lesson Visually</string>
+    <string name="auth_welcome_desc">Step-by-step Arabic &amp; English explanations, interactive math &amp; physics Canvas montages, Live voice tutoring, and textbook photo solving.</string>
+    <string name="stage_preparatory">Preparatory</string>
+    <string name="stage_preparatory_ar">الإعدادية</string>
+    <string name="stage_thanawiya">Thanawiya 2026</string>
+    <string name="stage_thanawiya_ar">الثانوية العامة ٢٠٢٦</string>
+    <string name="nav_home">Subjects</string>
+    <string name="nav_tutor">AI Studio</string>
+    <string name="nav_voice">Live Voice</string>
+    <string name="nav_quiz">Quizzes</string>
+    <string name="nav_vault">Vault</string>
+    <string name="ask_hint">Ask about any lesson, formula, or upload a problem…</string>
+    <string name="mic_permission_rationale">Microphone access is needed for real-time voice conversations with your AI tutor.</string>
+    <string name="camera_permission_rationale">Camera access lets you snap textbook or notebook problems directly.</string>
+</resources>

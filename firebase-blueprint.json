@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserStudyProfile": {
+      "title": "UserStudyProfile",
+      "description": "Student profile and active Egyptian 2026 curriculum track preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["PREPARATORY", "THANAWIYA_2026"],
+          "description": "Active educational stage."
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Grade level (1 to 3 within the active stage)."
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["GENERAL", "SCIENTIFIC_SCIENCE", "SCIENTIFIC_MATH", "LITERARY"],
+          "description": "Curriculum track branch."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["AR", "EN"],
+          "description": "Preferred explanation language."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive study days."
+        },
+        "totalXp": {
+          "type": "integer",
+          "description": "Total study XP earned from lessons and quizzes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "stage",
+        "grade",
+        "branch",
+        "preferredLanguage",
+        "streakDays",
+        "totalXp",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedStudyNote": {
+      "title": "SavedStudyNote",
+      "description": "Bookmarked lesson explanation and optional interactive Canvas scene specification.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the note owner."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Curriculum subject identifier."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Display name of the subject."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["PREPARATORY", "THANAWIYA_2026"],
+          "description": "Curriculum stage for the note."
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Grade level (1 to 3)."
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Lesson or problem title."
+        },
+        "explanationMarkdown": {
+          "type": "string",
+          "description": "Full bilingual explanation body."
+        },
+        "visualSceneJson": {
+          "type": "string",
+          "description": "Optional serialized VisualSceneSpec payload for replaying Canvas diagrams."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) at last update."
+        }
+      },
+      "required": [
+        "userId",
+        "subjectId",
+        "subjectName",
+        "stage",
+        "grade",
+        "topicTitle",
+        "explanationMarkdown",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded practice quiz score for mastery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the student."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Curriculum subject identifier."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Display name of the subject."
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Quiz topic title."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions in the quiz."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when submitted."
+        }
+      },
+      "required": [
+        "userId",
+        "subjectId",
+        "subjectName",
+        "topicTitle",
+        "score",
+        "totalQuestions",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserStudyProfile"
+      },
+      "description": "Per-user study profile and track preferences."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/SavedStudyNote"
+      },
+      "description": "User-saved lesson explanations and Canvas visual diagrams."
+    },
+    "/users/{userId}/quiz_attempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "User quiz attempts for subject mastery tracking."
+    }
+  }
+}

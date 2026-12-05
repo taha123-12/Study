@@ -1,0 +1,6 @@
+{
+  "name": "Explain's AI for Idiots",
+  "description": "Egyptian 2026 Thanawiya Amma and Preparatory AI study assistant with interactive Canvas math visuals, Live API voice tutoring, photo solver, quizzes, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
